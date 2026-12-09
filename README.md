@@ -26,7 +26,11 @@ The first run asks you to choose a pet, name it and pick the project folders it 
 npm run dist
 ```
 
-This writes `release/mac-arm64/Pet.app` and `release/Pet-0.1.0-arm64.dmg` (on a Mac; the app is built for the machine's own platform and architecture). The app is not signed with a Developer ID or notarised, so on another Mac Gatekeeper will block it until that is set up.
+This builds an installer for the machine it runs on and writes it to `release/`: `Pet-<version>-mac-<arch>.dmg` on a Mac, `Pet-<version>-win-x64.exe` on Windows. Local builds are not code-signed, so Gatekeeper and SmartScreen will warn about them.
+
+## Release
+
+Releases are automated: commits on `main` follow [Conventional Commits](https://www.conventionalcommits.org/) (`fix:`, `feat:`, `feat!:`), release-please keeps a release PR up to date, and merging it tags the version and publishes macOS and Windows installers to a GitHub release. See [docs/RELEASING.md](docs/RELEASING.md) for the details, the repository settings and the optional signing secrets.
 
 ## Develop
 
