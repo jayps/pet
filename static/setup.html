@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Pet setup</title>
+    <link rel="stylesheet" href="pet.css" />
+    <style>
+      :root { --ink: #2a2433; --muted: #6f6a7c; --line: #e2deea; --accent: #5876dc; font: 14px/1.45 ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif; color: var(--ink); }
+      body { margin: 0; padding: 22px 26px; background: #f7f6fb; }
+      h1 { margin: 0 0 16px; font-size: 20px; }
+      label, legend { display: block; font-weight: 700; margin: 16px 0 6px; padding: 0; }
+      fieldset { border: 0; margin: 0; padding: 0; }
+      .pets { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+      .pets label { margin: 0; padding: 2px 2px 6px; text-align: center; font-size: 11px; white-space: nowrap; background: #fff; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; }
+      .pets label:has(input:checked) { border-color: var(--accent); background: #eef2ff; }
+      .pets input { position: absolute; opacity: 0; }
+      .pets label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .stage { pointer-events: none; }
+      input[type='text'] { box-sizing: border-box; width: 100%; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; }
+      input[type='text']:focus { border-color: var(--accent); }
+      input[type='range'] { box-sizing: border-box; width: 100%; margin: 0; accent-color: var(--accent); }
+      .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      ul { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+      li { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; font: 12.5px ui-monospace, Menlo, Consolas, monospace; }
+      li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      button { font: inherit; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+      button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+      button:disabled { opacity: 0.45; cursor: default; }
+      .hint { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; }
+      .status { margin-top: 18px; padding: 9px 12px; border-radius: 10px; background: #eef7f1; font-size: 13px; }
+      .status.warn { background: #fff4e5; }
+      .status button { display: block; margin-top: 8px; }
+      footer { margin-top: 18px; display: flex; justify-content: flex-end; }
+    </style>
+  </head>
+  <body>
+    <h1>Set up your pet</h1>
+    <form id="form">
+      <fieldset>
+        <legend>Choose a pet</legend>
+        <div class="pets" id="pets"></div>
+      </fieldset>
+
+      <label for="name">Name</label>
+      <input id="name" type="text" maxlength="24" autocomplete="off" required />
+
+      <div class="levels">
+        <div>
+          <label for="verbosity">Verbosity: <output for="verbosity"></output></label>
+          <input id="verbosity" type="range" min="1" max="10" step="1" />
+          <p class="hint">1 briefest · 10 every detail</p>
+        </div>
+        <div>
+          <label for="technicality">Technicality: <output for="technicality"></output></label>
+          <input id="technicality" type="range" min="1" max="10" step="1" />
+          <p class="hint">1 plain words · 10 developer terms</p>
+        </div>
+      </div>
+
+      <label>Project folders</label>
+      <ul id="roots"></ul>
+      <button id="add" type="button">Add folder…</button>
+      <p class="hint">Your pet can start agents in any folder inside these.</p>
+
+      <div id="status" class="status"></div>
+      <footer><button class="primary" id="save" type="submit">Save</button></footer>
+    </form>
+    <script src="setup.js"></script>
+  </body>
+</html>

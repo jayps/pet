@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Ball</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+      svg { display: block; width: 100%; height: 100%; cursor: grab; }
+      svg:active { cursor: grabbing; }
+      #spin { transform-origin: 0 0; }
+    </style>
+  </head>
+  <body>
+    <!-- The ball itself is 22 units across the radius; the window adds a hair of room around it. -->
+    <svg id="ball" viewBox="-24 -24 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ball">
+      <defs>
+        <radialGradient id="shade" cx="36%" cy="30%" r="78%">
+          <stop offset="0" stop-color="#ff9a86" />
+          <stop offset="0.6" stop-color="#ee5a45" />
+          <stop offset="1" stop-color="#c63a2b" />
+        </radialGradient>
+        <clipPath id="round"><circle r="22" /></clipPath>
+      </defs>
+      <circle r="22" fill="url(#shade)" />
+      <!-- Only the markings turn, so the light stays where it is while the ball rolls. -->
+      <g clip-path="url(#round)">
+        <g id="spin" fill="none" stroke="#fff5ee" stroke-width="3.4" stroke-linecap="round" opacity="0.9">
+          <path d="M-24 -9 Q0 4 24 -9" />
+          <path d="M-24 9 Q0 -4 24 9" />
+        </g>
+      </g>
+      <ellipse cx="-8" cy="-10" rx="6" ry="3.6" fill="#fff" opacity="0.45" transform="rotate(-28 -8 -10)" />
+    </svg>
+    <script src="ball.js"></script>
+  </body>
+</html>
