@@ -42,9 +42,9 @@ The installers are built unsigned until these repository secrets exist (Settings
 | --- | --- |
 | `MAC_CSC_LINK` | Base64 of the Developer ID Application certificate exported as `.p12` |
 | `MAC_CSC_KEY_PASSWORD` | Password of that `.p12` |
-| `APPLE_ID` | Apple ID used for notarization |
-| `APPLE_APP_SPECIFIC_PASSWORD` | App-specific password for that Apple ID |
-| `APPLE_TEAM_ID` | Apple Developer team ID |
+| `APPLE_API_KEY_P8` | Contents of the App Store Connect API key (`AuthKey_XXXX.p8`) used for notarization |
+| `APPLE_API_KEY_ID` | Key ID of that API key |
+| `APPLE_API_ISSUER` | Issuer ID shown above the team keys list in App Store Connect |
 | `WIN_CSC_LINK` | Base64 of the Windows code-signing certificate exported as `.pfx` |
 | `WIN_CSC_KEY_PASSWORD` | Password of that `.pfx` |
 
